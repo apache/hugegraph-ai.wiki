@@ -5,7 +5,8 @@ Just jump to the hugegraph-server's [wiki](https://github.com/apache/hugegraph/w
 # AI/LLM/ML docs
 
 - [HugeGraph-LLM-Architecture](../wiki/HugeGraph-LLM-Architecture)
-- [Legacy Introduction for HugeGraph LLM](../wiki/Construct-knowledge-graph-in-hugegraph-by-LLM)
+- [HugeGraph-LLM-Roadmap](../wiki/HugeGraph-LLM-Roadmap)
+- [(Legacy) Introduction for HugeGraph LLM](../wiki/Construct-knowledge-graph-in-hugegraph-by-LLM)
 - 🚧ing...
 
 
