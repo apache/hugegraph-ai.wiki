@@ -6,6 +6,7 @@ Just jump to the hugegraph-server's [wiki](https://github.com/apache/hugegraph/w
 
 - [HugeGraph-LLM-RAG-Roadmap](../wiki/HugeGraph-LLM-RAG-Roadmap)
 - [Legacy Introduction for HugeGraph LLM](../wiki/Construct-knowledge-graph-in-hugegraph-by-LLM)
+- 🚧ing...
 
 
 # Recommend Reading Before PR (Doc)
