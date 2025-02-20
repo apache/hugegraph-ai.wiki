@@ -3,6 +3,10 @@
 Just jump to the hugegraph-server's [wiki](https://github.com/apache/hugegraph/wiki) for most docs (others should be in [website](https://hugegraph.apache.org/docs)).
 
 
-# Recommend to Read Before PR (Doc)
+# Recommend Reading Before PR (Doc)
 
 - [The configuration for HugeGraph in IDEA](https://github.com/apache/incubator-hugegraph/wiki/The-style-config-for-HugeGraph-in-IDEA)
+
+# AI/LLM/ML docs
+
+- [HugeGraph-LLM-RAG-Roadmap](../HugeGraph-LLM-RAG-Roadmap)
