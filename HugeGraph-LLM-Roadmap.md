@@ -2,7 +2,7 @@
 
 Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGraph-LLM-Architecture). For earlier categorized structure diagram, see [hugegraph-llm Solution Design]().
 
-# GraphRAG Status:
+# GraphRAG (Current Status):
 
 1. ## Knowledge Extraction: (Core 1)
 
