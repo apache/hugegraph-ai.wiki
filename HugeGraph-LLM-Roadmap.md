@@ -1,10 +1,10 @@
 # Background
 
-Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGraph-LLM-Architecture). For earlier categorized structure diagram, see [hugegraph-llm Solution Design](../wiki/Construct-knowledge-graph-in-hugegraph-by-LLM).
+Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGraph-LLM-Architecture). For earlier categorized structure diagram, see [Legacy-HG-llm-design](../wiki/Construct-knowledge-graph-in-hugegraph-by-LLM).
 
 # GraphRAG (Current Status):
 
-1. ## Knowledge Extraction: (Core 1)
+## 1. Knowledge Extraction: (Core 1)
 
 - Supports traditional "Triple + Disambiguation + LLM" approach (**limited use**)
 - Supports "Property Graph + LLM" extraction (**main choice**)
@@ -13,17 +13,17 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
     - `schema-defined`: Manual schema construction (**recommended**, good results)
 - Prompts use fixed templates with manual adjustments (mainly adding examples, good results, high ROI)
 
-1. ## Knowledge Fusion/Disambiguation
+## 2. Knowledge Fusion/Disambiguation
 
 - Optional NLP fusion/disambiguation for triples, disabled by default
 - Not yet available for property graphs, considering graph algorithms later (*see below*)
 
-1. ## Intent Recognition/Query Rewriting
+## 3. Intent Recognition/Query Rewriting
 
 - Basic query enhancement/rewriting before tokenization (no complex rewriting plans)
 - Intent recognition pending (*in planning, see below*)
 
-1. ## Graph Query (Core 2)
+## 4. Graph Query (Core 2)
 
 1. **Step1:** Text2GQL (Gremlin), prioritizes converting user questions to graph queries, offering optimal effect/cost/performance when **correct** (**priority**)
     1. Supports **embedded** simple/complex templates for common queries (includes default `Template`)
@@ -51,12 +51,12 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 > - The above Graph Query/GraphRAG can provide `RESTful API` for direct user calls (considering providing an SDK in the future)
 > - If you already have RAG/vector/ReRank services, you can integrate `Graph_Only` data return without LLM answers, easily connecting with existing processes
 
-1. ## RAG Effectiveness Retesting
+## 5. RAG Effectiveness Retesting
 
 - Supports uploading excel for batch retesting/effect comparison (e.g., comparing `Original LLM -> Vector Only -> Graph Only -> Vector + Graph` mix)
 - Automated scoring to follow (*In Progress*)
 
-1. ## Other Features/Supplementary Information (Misc)
+## 6. Other Features/Supplementary Information (Misc)
 
 - Supports independent configuration of chat + embedding + rerank models
 - Chat/embedding supports mainstream models like openai/Qianfan/ollama with one-click switching, rerank supports offline/online modes
@@ -64,7 +64,7 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 
 # GraphRAG Planning (In Progress + Future)
 
-1. ## Knowledge Extraction: (Core 1)
+# 1. Knowledge Extraction: (Core 1)
 
 - Adding automatic extraction of a `chunk/mirror` graph, storing original text segment information and associating with the business graph, design reference below (**core**)
 
@@ -75,13 +75,13 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 - Semi-automatic schema generation: Automatically generate possible schema references based on user input (text), then modify
 - Semi-automatic prompt generation: Automatically generate different prompt templates based on user-provided "background description"
 
-1. ## Knowledge Fusion/Disambiguation
+## 2. Knowledge Fusion/Disambiguation
 
 - Graph extraction adds graph algorithm-assisted optimization (similar to the diagram below)
     - ![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDcxNDNlNDI4YWI0Y2ZiNTQwZjNiMDc5Mzc3ZGM1ZDVfbWlMcEFiQ0ZXSmxSVlVMZlgxY1pCYmFMOWl4Uzl4R3pfVG9rZW46TXlwSmJINjVxbzFjalp4VEhobGMwbFAxblZkXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
 - Other solutions will be introduced based on actual effect/**ROI**, following industry and academia + **focus on implementation**
 
-1. ## Intent Recognition/Query Rewriting (Graph Agent - Core 2)
+## 3. Intent Recognition/Query Rewriting (Graph Agent - Core 2)
 
 - Plan to integrate `Agentic RAG`-like approach, aiming for practical simple CoT multi-round thinking simulation (avoiding reinventing the wheel, research reference [Agentic Framework Simple Research]() –> we consider use `CrewAI` or `LLamaindex` currently:)
 
@@ -91,22 +91,22 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 - Refactor to introduce new pipeline framework, flexible scheduling of combination operators (serial/parallel combination), allowing users to DIY as much as possible
 - Consider supporting [MCP](https://docs.anthropic.com/zh-CN/docs/build-with-claude/mcp) protocol
 
-1. ## Graph Query (Core 1)
+## 4. Graph Query (Core 1)
 
-2. `Text2GQL` localization fine-tuning + significant enhancement of effect and latency
+1. `Text2GQL` localization fine-tuning + significant enhancement of effect and latency
 
     1. Gradually replace all models with local versions, facilitating FT, reducing latency/costs, etc. (**core**)
     2. Strategies include introducing templates + FT for optimization
     3. Training set source is key, will use "small amount of manual + AST syntax tree automatic generation" **system generation** method, roughly as shown below
         - ![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=NGRjZTYyN2I4YzkzZTE2Yjc1ZjlkN2E0YmUzZmVlMDVfUEZlWmR2S0UyWHBOSnZSNFAwUlJIYnozVGE2MVZENkFfVG9rZW46WUJXQ2JJTmtob0d6bzB4eFdPZGN5SDhCbkN2XzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
 
-3. Make the entire GraphRAG Query `pipeline`-based, more convenient for users to customize selection, **parallel execution**
+2. Make the entire GraphRAG Query `pipeline`-based, more convenient for users to customize selection, **parallel execution**
 
     1. Users can choose to terminate early
     2. Users can flexibly choose any step combination
     3. Provide SDK for user calls
 
-4. (Optional) Custom support for different business choices
+3. (Optional) Custom support for different business choices
 
     1. We may default to adding a subgraph of community detection results (linked with the current original graph, similar to Microsoft GraphRAG, optional, ROI not necessarily high)
     2. Users/we can assist in selecting some query templates for fixed scenarios
@@ -115,12 +115,12 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
     3. Further, we will provide a `function call` mode
     4. Later iterations will turn it into a `Graph Agent` form (automatically scheduling multiple graph components/algorithms)
 
-5. ## RAG Effectiveness Retesting
+## 5. RAG Effectiveness Retesting
 
 - Introducing `RAGAS`-like system framework for scoring, currently good for English, needs adjustment for **Chinese** (In Progress)
     - ![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDIzMDIyODczYmUxZjA1YjAwNDg4ZGM1YTIyZWVkMTBfUk9tbnhST0F4bkJYWklpZGtvTUNjVWUzVllxZFllelBfVG9rZW46WDdQTGI0dDhJb0ZMb1Z4amNmbmNjSDR2bmpiXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
 
-1. ## Other Features (Misc)
+## 6. Other Features (Misc)
 
 - By default, gradually replace all models with local versions, facilitating FT, reducing latency/costs, etc. (**core**)
     - Mentioned `Text2GQL` localization (see above)
