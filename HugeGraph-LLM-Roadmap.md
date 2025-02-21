@@ -1,6 +1,6 @@
 # Background
 
-Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGraph-LLM-Architecture). For earlier categorized structure diagram, see [hugegraph-llm Solution Design]().
+Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGraph-LLM-Architecture). For earlier categorized structure diagram, see [hugegraph-llm Solution Design](../wiki/Construct-knowledge-graph-in-hugegraph-by-LLM).
 
 # GraphRAG (Current Status):
 
