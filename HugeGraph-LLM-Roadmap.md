@@ -68,7 +68,16 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 
 - Adding automatic extraction of a `chunk/mirror` graph, storing original text segment information and associating with the business graph, design reference below (**core**)
 
-![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=Yzk2YmVkY2FiMzMwNGI3Y2Y4ZDUxNzY0YzI4YzM2YzJfRTFwNVRvd3RJVGk0MWJxVnh2UnpibklNZm50eXF1S1NfVG9rZW46UHZjWWIzdThRb01zbnl4cFBSc2N4ejVLbnVnXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=YjBlZTk2Mzk4MDBhYjcwMmFkMWIxYzJmNDg2NzgxMzVfbThTVTI0Q2RZazgweUFqUFUxZFNUbWZhdDV4UTY5QkJfVG9rZW46Q01hcWJVam5Kb285S2x4Uk5SemNyTkJjbmtnXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/36f0f170-9158-4a0f-a542-e0f1e16b8351" alt="image" width="100%"/></td>
+    <td><img src="https://github.com/user-attachments/assets/7fded825-7736-4b59-aa11-3f0923ab8b3e" alt="image" width="100%"/></td>
+  </tr>
+</table>
+
+<!-- Clear the float -->
+<div style="clear: both;"></div>
+
 
 - `chunk_graph` can effectively solve the problem of Graph recall **original reference** in complex issues (e.g., `formulas/laws/judgments` citations)
 - Also builds a **linked/contextual** vector graph (enhances/replaces part of the vector library)
@@ -78,14 +87,14 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 ## 2. Knowledge Fusion/Disambiguation
 
 - Graph extraction adds graph algorithm-assisted optimization (similar to the diagram below)
-    - ![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDcxNDNlNDI4YWI0Y2ZiNTQwZjNiMDc5Mzc3ZGM1ZDVfbWlMcEFiQ0ZXSmxSVlVMZlgxY1pCYmFMOWl4Uzl4R3pfVG9rZW46TXlwSmJINjVxbzFjalp4VEhobGMwbFAxblZkXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
+    - ![image](https://github.com/user-attachments/assets/395590b5-40dc-4a02-8204-e8fa4534571e)
 - Other solutions will be introduced based on actual effect/**ROI**, following industry and academia + **focus on implementation**
 
 ## 3. Intent Recognition/Query Rewriting (Graph Agent - Core 2)
 
 - Plan to integrate `Agentic RAG`-like approach, aiming for practical simple CoT multi-round thinking simulation (avoiding reinventing the wheel, research reference [Agentic Framework Simple Research]() –> we consider use `CrewAI` or `LLamaindex` currently:)
+![agentic-rag](https://github.com/user-attachments/assets/ebdbb770-0cc4-4246-ab51-abb80a3b0843)
 
-![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=NGZhYzQ0NDU2NmQ5NzlmMjE4ODUxMzlhY2RjMWZlODhfZkU1dFZCTUpFc0ZNVllrZ2NVY2U4ampKbmF5WUdUZmFfVG9rZW46TlV6YWJ0SzBKb2I0Q1h4S2p2dGM5SG5mbnJjXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
 
 - Add "intent recognition", turning into Graph Agent to automatically determine the appropriate choice (effect is automatic determination of question execution path↓)
 - Refactor to introduce new pipeline framework, flexible scheduling of combination operators (serial/parallel combination), allowing users to DIY as much as possible
@@ -98,7 +107,7 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
     1. Gradually replace all models with local versions, facilitating FT, reducing latency/costs, etc. (**core**)
     2. Strategies include introducing templates + FT for optimization
     3. Training set source is key, will use "small amount of manual + AST syntax tree automatic generation" **system generation** method, roughly as shown below
-        - ![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=NGRjZTYyN2I4YzkzZTE2Yjc1ZjlkN2E0YmUzZmVlMDVfUEZlWmR2S0UyWHBOSnZSNFAwUlJIYnozVGE2MVZENkFfVG9rZW46WUJXQ2JJTmtob0d6bzB4eFdPZGN5SDhCbkN2XzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
+        - ![image](https://github.com/user-attachments/assets/e38d6268-183b-4e9f-9b90-e535c26490d5)
 
 2. Make the entire GraphRAG Query `pipeline`-based, more convenient for users to customize selection, **parallel execution**
 
@@ -118,7 +127,7 @@ Architecture diagram references [HG-RAG Technical Architecture](../wiki/HugeGrap
 ## 5. RAG Effectiveness Retesting
 
 - Introducing `RAGAS`-like system framework for scoring, currently good for English, needs adjustment for **Chinese** (In Progress)
-    - ![img](https://hugegraph.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDIzMDIyODczYmUxZjA1YjAwNDg4ZGM1YTIyZWVkMTBfUk9tbnhST0F4bkJYWklpZGtvTUNjVWUzVllxZFllelBfVG9rZW46WDdQTGI0dDhJb0ZMb1Z4amNmbmNjSDR2bmpiXzE3NDAwMzkzNzE6MTc0MDA0Mjk3MV9WNA)
+    - ![image](https://github.com/user-attachments/assets/fca19c1e-feb5-40f7-8108-3547655de7a7)
 
 ## 6. Other Features (Misc)
 
