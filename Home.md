@@ -4,7 +4,7 @@ Just jump to the hugegraph-server's [wiki](https://github.com/apache/hugegraph/w
 
 # (Recommend) Reading Before PR (Doc)
 
-- [The configuration for HugeGraph in IDEA](https://github.com/apache/incubator-hugegraph/wiki/The-style-config-for-HugeGraph-in-IDEA)
+- [Dev Tips/Configs in HugeGraph](https://github.com/apache/incubator-hugegraph/wiki/The-style-config-for-HugeGraph-in-IDEA)
 
 # AI/LLM/ML docs
 
