@@ -2,7 +2,7 @@
 
 ![image](https://github.com/user-attachments/assets/d8affa61-39ba-4634-a764-49db48dbdda6)
 
-# Terminology Notes:
+## Terminology Notes:
 
 1. **NER**: Named Entity Recognition is an essential tool in information extraction, question answering systems, syntactic analysis, machine translation, and other application fields. It plays a crucial role in making natural language processing technology practical. Generally, the task of named entity recognition is to identify three major categories (entity, time, and numerical) and seven subcategories (person names, organization names, location names, time, date, currency, and percentage) of named entities in the text to be processed.
 
