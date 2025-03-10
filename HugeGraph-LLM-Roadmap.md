@@ -145,4 +145,4 @@ Specific **details** of requirements are broken down in RAG Features/Requirement
 
 ### **References:**
 
-Good articles/materials can be added to the references section below. For urgent additions, directly @reference sub-documents
+Good articles/materials can be added to the references section below. For urgent additions, directly @reference sub-documents~
